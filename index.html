@@ -5,9 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
   <title>CharCard Studio · Modern V2 Editor</title>
   <script>
-    // Apply saved theme immediately before first paint (zero blink!)
     (function(){
-      var t = localStorage.getItem('cc_v3_theme') || 'dark';
+      var t = localStorage.getItem('cc_v4_theme') || 'dark';
       document.documentElement.setAttribute('data-theme', t);
     })();
   </script>
@@ -77,9 +76,7 @@
 
     .app { max-width: 600px; margin: 0 auto; }
 
-    /* =====================================================================
-       STICKY HEADER WITH INLINE-EDITABLE NAME & AUTHOR
-       ===================================================================== */
+    /* Sticky Header */
     .header-wrap {
       position: sticky;
       top: 0;
@@ -98,13 +95,7 @@
       padding: 11px 14px 9px;
     }
 
-    .char-mini {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-      flex: 1;
-    }
+    .char-mini { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
 
     .avatar-ring {
       width: 42px;
@@ -127,7 +118,6 @@
 
     .char-meta { min-width: 0; flex: 1; }
 
-    /* Direct inline editable Character Name & Creator right in header */
     .hdr-name-in {
       width: 100%;
       border: none;
@@ -142,13 +132,7 @@
     }
     .hdr-name-in::placeholder { color: var(--ink-2); opacity: 0.7; }
 
-    .hdr-sub-row {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      font-size: 11.5px;
-      color: var(--ink-2);
-    }
+    .hdr-sub-row { display: flex; align-items: center; gap: 5px; font-size: 11.5px; color: var(--ink-2); }
     .hdr-creator-in {
       border: none;
       background: transparent;
@@ -156,7 +140,7 @@
       font-family: var(--sans);
       font-size: 11.5px;
       outline: none;
-      width: 96px;
+      width: 92px;
       padding: 0;
     }
     .hdr-creator-in:focus { color: var(--ink); }
@@ -184,7 +168,6 @@
     .icon-btn:active { background: var(--surface-3); color: var(--ink); }
     .icon-btn.primary { background: var(--pill-active); color: var(--pill-active-ink); border-color: transparent; }
 
-    /* 5-Tab Bar — Fits cleanly on all mobile screens without cutting off! */
     .tab-bar {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
@@ -206,30 +189,25 @@
       overflow: hidden;
       text-overflow: ellipsis;
     }
-    .tab-pill.active {
-      background: var(--pill-active);
-      color: var(--pill-active-ink);
-      border-color: transparent;
-    }
+    .tab-pill.active { background: var(--pill-active); color: var(--pill-active-ink); border-color: transparent; }
 
-    /* Main Content */
     .content { padding: 15px 14px; }
     .view { display: none; }
     .view.active { display: block; }
 
-    /* =====================================================================
-       FIELD BLOCKS & INLINE VARIANT TABS
-       ===================================================================== */
+    /* Field Blocks & Inline Variants */
     .field-block { margin-bottom: 20px; }
     .field-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 3px;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 4px;
     }
-    .field-title { font-size: 13.5px; font-weight: 700; color: var(--ink); letter-spacing: -0.01em; }
-    .field-tools { display: flex; align-items: center; gap: 9px; }
+    .field-title { font-size: 13.5px; font-weight: 700; color: var(--ink); letter-spacing: -0.01em; display: inline-flex; align-items: center; gap: 6px; }
+    .mini-tag { font-size: 9.5px; font-weight: 700; color: var(--accent); background: var(--surface-3); padding: 1px 6px; border-radius: 999px; letter-spacing: 0.05em; }
+    .field-tools { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
     .tool-link {
       border: none;
       background: transparent;
@@ -243,8 +221,9 @@
       gap: 4px;
       padding: 2px 5px;
       border-radius: 6px;
+      white-space: nowrap;
     }
-    .tool-link.mono { font-family: var(--mono); font-size: 11px; }
+    .tool-link.mono { font-family: var(--mono); font-size: 11px; white-space: nowrap; }
     .tool-link.add-v { color: var(--accent); font-weight: 600; }
     .field-hint { font-size: 12px; color: var(--ink-3); margin-bottom: 8px; line-height: 1.4; }
 
@@ -268,6 +247,9 @@
       border-radius: 999px;
       cursor: pointer;
       white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
     }
     .var-tab.active { background: var(--surface-3); border-color: var(--accent); color: var(--ink); }
 
@@ -335,7 +317,6 @@
       font-size: 12px;
     }
 
-    /* Segmented Write / Preview Toggle for HTML Creator Notes */
     .seg {
       display: inline-flex;
       background: var(--surface-2);
@@ -398,6 +379,7 @@
     .btn.primary { background: var(--pill-active); color: var(--pill-active-ink); border-color: transparent; }
     .btn.danger { background: var(--danger-bg); color: var(--danger); border-color: transparent; }
     .btn.sm { padding: 4px 10px; font-size: 11px; }
+    .btn.xs { padding: 3px 7px; font-size: 11px; border-radius: 7px; }
 
     /* Tags */
     .tag-wrap { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
@@ -425,15 +407,30 @@
     .sub-label { display: block; font-size: 10.5px; font-weight: 600; color: var(--ink-2); margin-bottom: 4px; }
 
     /* =====================================================================
-       COMPLETE LUMIVERSE-GRADE LOREBOOK ENTRY ACCORDIONS
+       MULTI-LOREBOOK TABS + REORDERABLE ENTRY ACCORDIONS
        ===================================================================== */
+    .book-note {
+      font-size: 11.5px;
+      color: var(--ink-2);
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: var(--r-md);
+      padding: 8px 10px;
+      margin-bottom: 10px;
+      line-height: 1.45;
+    }
+
     details.lb-entry {
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: var(--r-xl);
-      padding: 13px 14px;
-      margin-bottom: 11px;
+      padding: 12px 13px;
+      margin-bottom: 10px;
+      transition: border-color 0.15s ease, opacity 0.15s ease;
     }
+    details.lb-entry.dragging { opacity: 0.45; border-color: var(--accent); }
+    details.lb-entry.drag-over { border-color: var(--accent); box-shadow: 0 -2px 0 0 var(--accent); }
+
     details.lb-entry > summary {
       list-style: none;
       cursor: pointer;
@@ -443,8 +440,20 @@
       gap: 8px;
     }
     details.lb-entry > summary::-webkit-details-marker { display: none; }
-    .lb-sum-title { font-size: 13.5px; font-weight: 700; color: var(--ink); line-height: 1.25; }
-    .lb-sum-sub { font-size: 11px; color: var(--ink-2); margin-top: 2px; font-family: var(--mono); }
+
+    .lb-sum-left { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1; }
+    .drag-handle {
+      color: var(--ink-3);
+      font-size: 14px;
+      cursor: grab;
+      padding: 2px 3px;
+      user-select: none;
+      flex-shrink: 0;
+    }
+    .lb-sum-title { font-size: 13px; font-weight: 700; color: var(--ink); line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .lb-sum-sub { font-size: 10.5px; color: var(--ink-2); margin-top: 2px; font-family: var(--mono); }
+
+    .lb-sum-actions { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
 
     .lb-body { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
 
@@ -479,7 +488,7 @@
       position: absolute;
       right: 0;
       top: 36px;
-      width: 176px;
+      width: 184px;
       background: var(--surface);
       border: 1px solid var(--line-2);
       border-radius: var(--r-lg);
@@ -561,7 +570,7 @@
   <div class="toast" id="toast">Saved</div>
   <input type="file" id="importCardFile" class="hidden" accept=".png,.json,image/png,application/json" />
   <input type="file" id="avatarFile" class="hidden" accept="image/*" />
-  <input type="file" id="importLoreFile" class="hidden" accept=".json,application/json" />
+  <input type="file" id="importLoreFile" class="hidden" accept=".json,application/json" multiple />
 
   <!-- Fullscreen Focus Writer Modal -->
   <div class="modal-bg" id="focusModal">
@@ -587,7 +596,7 @@
             <input id="hdrNameIn" class="hdr-name-in" placeholder="Untitled Character" />
             <div class="hdr-sub-row">
               <span>by</span>
-              <input id="hdrCreatorIn" class="hdr-creator-in" placeholder="creator" />
+              <input id="hdrCreatorIn" class="hdr-creator-in" placeholder="anon" />
               <span>·</span>
               <span class="tok-dot" id="hdrTok">0 tok</span>
             </div>
@@ -610,7 +619,6 @@
         </div>
       </header>
 
-      <!-- All 5 Tabs Fit Cleanly on Mobile Without Scrolling Off-Screen -->
       <nav class="tab-bar">
         <button type="button" class="tab-pill active" data-view="core">Core</button>
         <button type="button" class="tab-pill" data-view="system">System</button>
@@ -654,25 +662,40 @@
         <div id="altGreetList"></div>
       </main>
 
-      <!-- TAB 4: COMPLETE LOREBOOK EDITOR -->
+      <!-- TAB 4: MULTI-LOREBOOK ATTACHER & REORDERABLE EDITOR -->
       <main class="view" id="view-lorebook">
         <div class="panel">
           <div class="panel-head">
             <div>
-              <strong style="font-size:14px;">Embedded Lorebook</strong>
-              <div style="font-size:11.5px;color:var(--ink-2);" id="loreMeta">0 entries · ~0 tokens</div>
+              <strong style="font-size:14px;">Attached Lorebooks</strong>
+              <div style="font-size:11.5px;color:var(--ink-2);" id="loreMeta">0 books · 0 entries · ~0 tok</div>
             </div>
             <div class="btn-row">
-              <button type="button" class="btn sm primary" id="btnAttachLore">Attach .json</button>
-              <button type="button" class="btn sm" id="btnAddLore">+ Entry</button>
+              <button type="button" class="btn sm primary" id="btnAttachLore">+ Attach .json</button>
+              <button type="button" class="btn sm" id="btnNewBook">+ New Book</button>
             </div>
           </div>
 
-          <input id="fBookName" class="input" placeholder="Lorebook name (e.g. Chaldea World Book)" style="margin-bottom:10px;" />
+          <div class="book-note">
+            Attach multiple lorebooks (you can select multiple <code style="font-family:var(--mono);font-size:11px;">.json</code> files at once). When exporting a V2 card for SillyTavern/Lumiverse, all books are automatically <strong>merged cleanly in your exact order</strong> into <code style="font-family:var(--mono);font-size:11px;">character_book</code>—while keeping separate book metadata if you re-import here.
+          </div>
 
-          <div class="btn-row">
-            <button type="button" class="btn sm" id="btnExportLore">Export Standalone .json</button>
-            <button type="button" class="btn sm danger" id="btnClearLore">Clear Book</button>
+          <!-- Multi-Book Tabs -->
+          <div class="var-strip" id="bookTabs"></div>
+
+          <!-- Active Book Controls (only visible when at least 1 book exists) -->
+          <div id="activeBookBar" class="hidden" style="margin-top:8px;padding-top:10px;border-top:1px solid var(--line);">
+            <div style="display:flex;gap:6px;align-items:center;margin-bottom:8px;">
+              <input id="fBookName" class="input" placeholder="Lorebook name..." style="flex:1;" />
+              <button type="button" class="btn xs" id="btnBookLeft" title="Move book earlier">←</button>
+              <button type="button" class="btn xs" id="btnBookRight" title="Move book later">→</button>
+              <button type="button" class="btn xs danger" id="btnDelBook" title="Delete this book">✕</button>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn sm primary" id="btnAddLore">+ Add Entry</button>
+              <button type="button" class="btn sm" id="btnExportOneBook">Export This Book</button>
+              <button type="button" class="btn sm" id="btnExportMergedBook">Export All Merged</button>
+            </div>
           </div>
         </div>
 
@@ -690,13 +713,13 @@
         <div class="panel">
           <div class="field-block" style="margin-bottom:13px;">
             <span class="sub-label">Character Name</span>
-            <input id="fName" class="input" placeholder="e.g. Cú Chulainn (Caster)" />
+            <input id="fName" class="input" placeholder="Character name here..." />
           </div>
 
           <div class="grid-2" style="margin-bottom:13px;">
             <div>
               <span class="sub-label">Author / Creator</span>
-              <input id="fCreator" class="input" placeholder="e.g. konhanasakuya" />
+              <input id="fCreator" class="input" placeholder="Anon / Author name here" />
             </div>
             <div>
               <span class="sub-label">Card Version</span>
@@ -706,13 +729,13 @@
 
           <div class="field-block" style="margin-bottom:15px;">
             <span class="sub-label">Tags (press Enter or comma)</span>
-            <input id="tagInput" class="input" placeholder="FGO, Slowburn, Fantasy..." />
+            <input id="tagInput" class="input" placeholder="fantasy, slowburn, sci-fi..." />
             <div class="tag-wrap" id="tagList"></div>
           </div>
 
           <div class="field-block" style="margin-bottom:0;">
             <div class="field-top" style="margin-bottom:6px;">
-              <span class="field-title">Creator Notes (HTML Supported)</span>
+              <span class="field-title">Creator Notes <span class="mini-tag">HTML</span></span>
               <div class="field-tools">
                 <span class="tool-link mono" id="tNotes"># 0 tok</span>
                 <div class="seg" id="notesModeSeg">
@@ -721,7 +744,7 @@
                 </div>
               </div>
             </div>
-            <div class="field-hint">Supports raw HTML & inline CSS (e.g. badges, styled boxes, headings). Tap Preview to inspect.</div>
+            <div class="field-hint">Supports raw HTML & inline CSS. Tap Preview to inspect.</div>
             <div id="notesWriteWrap" class="editor-box">
               <textarea id="fNotes" class="textarea mono" style="min-height:130px;" placeholder="<h3>Usage Notes</h3>&#10;<p>Recommended preset & alt personality tips...</p>"></textarea>
               <button type="button" class="expand-btn" data-expand="creator_notes" title="Fullscreen">⤢</button>
@@ -743,75 +766,30 @@
       post_history_instructions: { label: 'Post-History Instructions', hint: 'Optional guidance injected near the end of chat context.', placeholder: 'Style reminders, perspective rules, pacing...', tall: false }
     };
 
-    const POS_LABELS = {
-      0: 'Before Main',
-      1: 'After Main',
-      2: 'Before AN',
-      3: 'After AN',
-      4: 'At Depth',
-      5: 'Before Ex',
-      6: 'After Ex',
-      7: 'Outlet'
-    };
+    const POS_LABELS = { 0: 'Before Main', 1: 'After Main', 2: 'Before AN', 3: 'After AN', 4: 'At Depth', 5: 'Before Ex', 6: 'After Ex', 7: 'Outlet' };
     const ROLE_LABELS = { 0: 'System', 1: 'User', 2: 'Assistant' };
 
     const defaultLoreEntry = (id = 0) => ({
-      id,
-      uid: id,
-      comment: 'New Entry',
-      name: 'New Entry',
-      outletName: '',
-      keys: [],
-      secondary_keys: [],
-      content: '',
-      enabled: true,
-      constant: false,
-      vectorized: false,
-      selective: false,
-      selectiveLogic: 0,
-      case_sensitive: false,
-      matchWholeWords: true,
-      useRegex: false,
-      probability: 100,
-      useProbability: true,
-      scanDepth: null,
-      insertion_order: 100,
-      priority: 10,
-      position: 0,
-      role: 0,
-      depth: 4,
-      group: '',
-      groupWeight: 100,
-      groupOverride: false,
-      sticky: 0,
-      cooldown: 0,
-      delay: 0,
-      preventRecursion: false,
-      excludeRecursion: false,
-      delayUntilRecursion: false,
-      automationId: '',
-      matchScenario: false,
-      entryTags: [],
-      extensions: {}
+      id, uid: id, comment: 'New Entry', name: 'New Entry', outletName: '',
+      keys: [], secondary_keys: [], content: '',
+      enabled: true, constant: false, vectorized: false, selective: false, selectiveLogic: 0,
+      case_sensitive: false, matchWholeWords: true, useRegex: false,
+      probability: 100, useProbability: true, scanDepth: null,
+      insertion_order: 100, priority: 10, position: 0, role: 0, depth: 4,
+      group: '', groupWeight: 100, groupOverride: false,
+      sticky: 0, cooldown: 0, delay: 0,
+      preventRecursion: false, excludeRecursion: false, delayUntilRecursion: false,
+      automationId: '', matchScenario: false, extensions: {}
     });
 
     const defaultCard = () => ({
       spec: 'chara_card_v2',
       spec_version: '2.0',
       data: {
-        name: '',
-        description: '',
-        personality: '',
-        scenario: '',
-        first_mes: '',
-        mes_example: '',
-        creator_notes: '',
-        system_prompt: '',
-        post_history_instructions: '',
-        alternate_greetings: [],
-        tags: [],
-        creator: '',
-        character_version: '1.0',
+        name: '', description: '', personality: '', scenario: '',
+        first_mes: '', mes_example: '', creator_notes: '',
+        system_prompt: '', post_history_instructions: '',
+        alternate_greetings: [], tags: [], creator: '', character_version: '1.0',
         extensions: {
           alternate_fields: {
             description: [], personality: [], scenario: [],
@@ -823,6 +801,8 @@
     });
 
     let card = defaultCard();
+    let lorebooks = [];          // Array of { name: string, entries: [...] }
+    let activeBookIdx = -1;
     let avatarDataUrl = null;
     const activeTab = { description: -1, personality: -1, scenario: -1, mes_example: -1, system_prompt: -1, post_history_instructions: -1 };
 
@@ -832,7 +812,7 @@
     const toast = m => { const t = $('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(window._t); window._t = setTimeout(() => t.classList.remove('show'), 2000); };
 
     // =========================================================================
-    // TABS, DROPDOWN & ZERO-BLINK THEME TOGGLE
+    // TABS, DROPDOWN & THEME
     // =========================================================================
     document.querySelectorAll('.tab-pill').forEach(p => p.addEventListener('click', () => {
       document.querySelectorAll('.tab-pill').forEach(x => x.classList.remove('active')); p.classList.add('active');
@@ -849,34 +829,30 @@
     $('doToggleTheme').addEventListener('click', () => {
       const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
       document.documentElement.setAttribute('data-theme', next);
-      localStorage.setItem('cc_v3_theme', next);
+      localStorage.setItem('cc_v4_theme', next);
       updateThemeIcon(next);
       renderCreatorNotesPreview();
     });
 
     // =========================================================================
-    // HTML CREATOR NOTES PREVIEW (SCOPED SHADOW DOM SO CUSTOM CSS NEVER LEAKS)
+    // HTML CREATOR NOTES PREVIEW (SCOPED SHADOW DOM)
     // =========================================================================
     const notesShadow = $('notesPreviewWrap').attachShadow({ mode: 'open' });
     function renderCreatorNotesPreview() {
       const raw = card.data.creator_notes || '';
       const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-      const ink = isDark ? '#F2EFE9' : '#19191B';
-      const muted = isDark ? '#9B9890' : '#686660';
-      const link = isDark ? '#D7C8AE' : '#8C7352';
       notesShadow.innerHTML = `
         <style>
-          :host { display: block; color: ${ink}; font-family: 'Plus Jakarta Sans', -apple-system, sans-serif; font-size: 13.5px; line-height: 1.6; word-break: break-word; }
-          a { color: ${link}; }
+          :host { display: block; color: ${isDark ? '#F2EFE9' : '#19191B'}; font-family: 'Plus Jakarta Sans', -apple-system, sans-serif; font-size: 13.5px; line-height: 1.6; word-break: break-word; }
+          a { color: ${isDark ? '#D7C8AE' : '#8C7352'}; }
           img { max-width: 100%; border-radius: 10px; }
           h1,h2,h3,h4 { margin: 0.4em 0 0.3em; }
           p { margin-bottom: 0.6em; }
-          .empty { color: ${muted}; font-style: italic; }
+          .empty { color: ${isDark ? '#9B9890' : '#686660'}; font-style: italic; }
         </style>
         ${raw.trim() ? raw : '<div class="empty">Nothing to preview yet. Switch to Write and add text or HTML.</div>'}
       `;
     }
-
     document.querySelectorAll('#notesModeSeg button').forEach(btn => btn.addEventListener('click', () => {
       document.querySelectorAll('#notesModeSeg button').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
@@ -986,20 +962,22 @@
     $('closeFocusBtn').addEventListener('click', () => { $('focusModal').classList.remove('open'); focusCb = null; });
 
     // =========================================================================
-    // SYNC HEADER, IDENTITY & TOTALS
+    // HEADER, IDENTITY & TOTALS
     // =========================================================================
     function updateTotals() {
       const d = card.data;
       const perm = estTok(d.name) + estTok(d.description) + estTok(d.personality) + estTok(d.scenario) + estTok(d.system_prompt) + estTok(d.post_history_instructions);
-      const lore = (d.character_book?.entries || []).reduce((a, e) => a + estTok(e.content), 0);
+      const totalEntries = lorebooks.reduce((a, b) => a + b.entries.length, 0);
+      const lore = lorebooks.reduce((a, b) => a + b.entries.reduce((x, e) => x + estTok(e.content), 0), 0);
       const total = perm + estTok(d.first_mes) + estTok(d.mes_example) + lore;
+
       $('hdrTok').textContent = total + ' tok';
       $('sPerm').textContent = perm;
       $('sLore').textContent = lore;
       $('sTotal').textContent = total;
       $('tFirst').textContent = `# ${estTok(d.first_mes)} tokens`;
       $('tNotes').textContent = `# ${estTok(d.creator_notes)} tok`;
-      $('loreMeta').textContent = `${(d.character_book?.entries || []).length} entries · ~${lore} tokens`;
+      $('loreMeta').textContent = `${lorebooks.length} book${lorebooks.length === 1 ? '' : 's'} · ${totalEntries} entries · ~${lore} tok`;
     }
 
     function syncAll() {
@@ -1011,15 +989,13 @@
       $('fVer').value = card.data.character_version || '1.0';
       $('fFirst').value = card.data.first_mes || '';
       $('fNotes').value = card.data.creator_notes || '';
-      $('fBookName').value = card.data.character_book?.name || '';
       renderGreetings();
-      renderLorebook();
+      renderLorebooksUI();
       renderTags();
       renderCreatorNotesPreview();
       updateTotals();
     }
 
-    // Two-way bind Name & Creator between sticky header and Identity tab!
     $('hdrNameIn').addEventListener('input', () => { card.data.name = $('hdrNameIn').value; $('fName').value = card.data.name; updateTotals(); });
     $('fName').addEventListener('input', () => { card.data.name = $('fName').value; $('hdrNameIn').value = card.data.name; updateTotals(); });
     $('hdrCreatorIn').addEventListener('input', () => { card.data.creator = $('hdrCreatorIn').value; $('fCreator').value = card.data.creator; });
@@ -1027,17 +1003,9 @@
     $('fVer').addEventListener('input', () => { card.data.character_version = $('fVer').value; });
     $('fFirst').addEventListener('input', () => { card.data.first_mes = $('fFirst').value; updateTotals(); });
     $('fNotes').addEventListener('input', () => { card.data.creator_notes = $('fNotes').value; updateTotals(); });
-    $('fBookName').addEventListener('input', () => {
-      if (!card.data.character_book) card.data.character_book = { name: '', entries: [] };
-      card.data.character_book.name = $('fBookName').value;
-    });
 
-    document.querySelector('[data-expand="first_mes"]').addEventListener('click', () => {
-      openFocusModal('First Message', $('fFirst').value, v => { $('fFirst').value = v; card.data.first_mes = v; updateTotals(); });
-    });
-    document.querySelector('[data-expand="creator_notes"]').addEventListener('click', () => {
-      openFocusModal('Creator Notes (HTML)', $('fNotes').value, v => { $('fNotes').value = v; card.data.creator_notes = v; updateTotals(); });
-    });
+    document.querySelector('[data-expand="first_mes"]').addEventListener('click', () => openFocusModal('First Message', $('fFirst').value, v => { $('fFirst').value = v; card.data.first_mes = v; updateTotals(); }));
+    document.querySelector('[data-expand="creator_notes"]').addEventListener('click', () => openFocusModal('Creator Notes (HTML)', $('fNotes').value, v => { $('fNotes').value = v; card.data.creator_notes = v; updateTotals(); }));
 
     $('avatarBtn').addEventListener('click', () => $('avatarFile').click());
     $('avatarFile').addEventListener('change', e => {
@@ -1047,7 +1015,7 @@
       r.readAsDataURL(f);
     });
 
-    // Alternate Greetings
+    // Greetings
     function renderGreetings() {
       const arr = card.data.alternate_greetings || [];
       const host = $('altGreetList'); host.innerHTML = '';
@@ -1095,249 +1063,8 @@
     });
 
     // =========================================================================
-    // COMPLETE LUMIVERSE-STYLE EMBEDDED LOREBOOK EDITOR
+    // MULTI-LOREBOOK MANAGER + UP/DOWN ARROWS & DRAG-AND-DROP REORDER
     // =========================================================================
-    function renderLorebook() {
-      const entries = card.data.character_book?.entries || [];
-      const host = $('loreList'); host.innerHTML = '';
-      entries.forEach((e, idx) => {
-        const keys = Array.isArray(e.keys) ? e.keys : [];
-        const sec = Array.isArray(e.secondary_keys) ? e.secondary_keys : [];
-        const posNum = typeof e.position === 'number' ? e.position : (e.position === 'after_char' ? 1 : 0);
-        const roleNum = Number(e.role ?? 0);
-        const actMethod = e.constant ? 'constant' : (e.vectorized ? 'vectorized' : 'key');
-
-        const det = document.createElement('details');
-        det.className = 'lb-entry';
-        det.innerHTML = `
-          <summary>
-            <div style="min-width:0;">
-              <div class="lb-sum-title">${escHtml(e.comment || e.name || 'Entry ' + (idx + 1))}</div>
-              <div class="lb-sum-sub">${e.constant ? 'Constant' : keys.length + ' keys'} · Order ${e.insertion_order ?? 100} · ${estTok(e.content)} tok${e.enabled === false ? ' · Disabled' : ''}</div>
-            </div>
-            <button type="button" class="btn sm danger rm-l">✕</button>
-          </summary>
-
-          <div class="lb-body">
-            <!-- Identity & Content -->
-            <div style="margin-bottom:9px;">
-              <span class="sub-label">Comment / Label</span>
-              <input class="input l-name" value="${escHtml(e.comment || e.name || '')}" placeholder="Entry label" />
-            </div>
-            <div style="margin-bottom:9px;">
-              <span class="sub-label">Outlet Name (optional)</span>
-              <input class="input mono l-outlet" value="${escHtml(e.outletName || '')}" placeholder="Use with {{outlet::name}}" />
-            </div>
-            <div style="margin-bottom:9px;">
-              <span class="sub-label">Primary Keys (comma-separated)</span>
-              <input class="input mono l-keys" value="${escHtml(keys.join(', '))}" placeholder="keyword1, keyword2..." />
-            </div>
-            <div style="margin-bottom:9px;">
-              <span class="sub-label">Secondary Keys (comma-separated)</span>
-              <input class="input mono l-sec" value="${escHtml(sec.join(', '))}" placeholder="Optional secondary gate keys..." />
-            </div>
-            <div style="margin-bottom:6px;">
-              <div class="field-top" style="margin-bottom:4px;">
-                <span class="sub-label" style="margin:0;">Content</span>
-                <span class="tool-link mono l-tok"># ${estTok(e.content)} tokens</span>
-              </div>
-              <div class="editor-box">
-                <textarea class="textarea l-body" style="min-height:96px;" placeholder="Entry lore content...">${escHtml(e.content || '')}</textarea>
-                <button type="button" class="expand-btn l-exp" title="Fullscreen">⤢</button>
-              </div>
-            </div>
-
-            <!-- Injection Accordion -->
-            <details class="lb-sec">
-              <summary><span>Injection</span><span class="lb-sec-hint l-inj-sum">${POS_LABELS[posNum] || 'Before Main'}, ${ROLE_LABELS[roleNum] || 'System'}, Order: ${e.insertion_order ?? 100}</span></summary>
-              <div class="lb-sec-body">
-                <div class="grid-3">
-                  <div>
-                    <span class="sub-label">Position</span>
-                    <select class="select l-pos">
-                      ${Object.entries(POS_LABELS).map(([k, v]) => `<option value="${k}" ${Number(k) === posNum ? 'selected' : ''}>${v}</option>`).join('')}
-                    </select>
-                  </div>
-                  <div>
-                    <span class="sub-label">Role</span>
-                    <select class="select l-role">
-                      <option value="0" ${roleNum === 0 ? 'selected' : ''}>System</option>
-                      <option value="1" ${roleNum === 1 ? 'selected' : ''}>User</option>
-                      <option value="2" ${roleNum === 2 ? 'selected' : ''}>Assistant</option>
-                    </select>
-                  </div>
-                  <div>
-                    <span class="sub-label">Order</span>
-                    <input type="number" class="input l-ord" value="${e.insertion_order ?? 100}" />
-                  </div>
-                </div>
-                <div>
-                  <span class="sub-label">Injection Depth (for At Depth position)</span>
-                  <input type="number" class="input l-depth" value="${e.depth ?? 4}" />
-                </div>
-              </div>
-            </details>
-
-            <!-- Activation Accordion -->
-            <details class="lb-sec">
-              <summary><span>Activation</span><span class="lb-sec-hint">${e.matchWholeWords ? 'Match Whole Words' : ''}${e.useProbability ? ', Use Probability' : ''}</span></summary>
-              <div class="lb-sec-body">
-                <div class="grid-2">
-                  <div>
-                    <span class="sub-label">Activation Method</span>
-                    <select class="select l-act">
-                      <option value="key" ${actMethod === 'key' ? 'selected' : ''}>Key match</option>
-                      <option value="constant" ${actMethod === 'constant' ? 'selected' : ''}>Constant (Always On)</option>
-                      <option value="vectorized" ${actMethod === 'vectorized' ? 'selected' : ''}>Vectorized</option>
-                    </select>
-                  </div>
-                  <div>
-                    <span class="sub-label">Status</span>
-                    <select class="select l-status">
-                      <option value="on" ${e.enabled !== false ? 'selected' : ''}>Enabled</option>
-                      <option value="off" ${e.enabled === false ? 'selected' : ''}>Disabled</option>
-                    </select>
-                  </div>
-                </div>
-                <div class="grid-2">
-                  <div>
-                    <span class="sub-label">Selective Logic</span>
-                    <select class="select l-sellog">
-                      <option value="0" ${(e.selectiveLogic ?? 0) === 0 ? 'selected' : ''}>AND ANY</option>
-                      <option value="1" ${e.selectiveLogic === 1 ? 'selected' : ''}>AND ALL</option>
-                      <option value="2" ${e.selectiveLogic === 2 ? 'selected' : ''}>NOT ANY</option>
-                      <option value="3" ${e.selectiveLogic === 3 ? 'selected' : ''}>NOT ALL</option>
-                    </select>
-                  </div>
-                  <div>
-                    <span class="sub-label">Probability %</span>
-                    <input type="number" class="input l-prob" min="0" max="100" value="${e.probability ?? 100}" />
-                  </div>
-                </div>
-                <div class="grid-2">
-                  <div>
-                    <span class="sub-label">Scan Depth (blank = global)</span>
-                    <input type="number" class="input l-scan" value="${e.scanDepth ?? ''}" placeholder="Default" />
-                  </div>
-                  <div style="display:flex;align-items:flex-end;padding-bottom:6px;">
-                    <label style="font-size:12px;color:var(--ink-2);display:inline-flex;gap:6px;"><input type="checkbox" class="l-usep" ${e.useProbability !== false ? 'checked' : ''} /> Use Probability</label>
-                  </div>
-                </div>
-                <div class="check-grid">
-                  <label><input type="checkbox" class="l-sel" ${e.selective ? 'checked' : ''} /> Selective</label>
-                  <label><input type="checkbox" class="l-cs" ${e.case_sensitive ? 'checked' : ''} /> Case Sensitive</label>
-                  <label><input type="checkbox" class="l-ww" ${e.matchWholeWords ? 'checked' : ''} /> Match Whole Words</label>
-                  <label><input type="checkbox" class="l-rx" ${e.useRegex ? 'checked' : ''} /> Use Regex</label>
-                </div>
-              </div>
-            </details>
-
-            <!-- Group Accordion -->
-            <details class="lb-sec">
-              <summary><span>Group</span><span class="lb-sec-hint">${e.group ? e.group + ' (' + (e.groupWeight ?? 100) + ')' : 'None'}</span></summary>
-              <div class="lb-sec-body">
-                <div class="grid-2">
-                  <div><span class="sub-label">Group Name</span><input class="input l-grp" value="${escHtml(e.group || '')}" placeholder="Optional group" /></div>
-                  <div><span class="sub-label">Weight</span><input type="number" class="input l-grpw" value="${e.groupWeight ?? 100}" /></div>
-                </div>
-                <label style="font-size:12px;color:var(--ink-2);display:inline-flex;gap:6px;"><input type="checkbox" class="l-grpo" ${e.groupOverride ? 'checked' : ''} /> Group Override (highest order wins)</label>
-              </div>
-            </details>
-
-            <!-- Timing Accordion -->
-            <details class="lb-sec">
-              <summary><span>Timing</span><span class="lb-sec-hint">Sticky ${e.sticky ?? 0} · CD ${e.cooldown ?? 0} · Delay ${e.delay ?? 0}</span></summary>
-              <div class="lb-sec-body">
-                <div class="grid-2">
-                  <div><span class="sub-label">Priority</span><input type="number" class="input l-pri" value="${e.priority ?? 10}" /></div>
-                  <div><span class="sub-label">Sticky</span><input type="number" class="input l-stk" value="${e.sticky ?? 0}" /></div>
-                </div>
-                <div class="grid-2">
-                  <div><span class="sub-label">Cooldown</span><input type="number" class="input l-cd" value="${e.cooldown ?? 0}" /></div>
-                  <div><span class="sub-label">Delay</span><input type="number" class="input l-dly" value="${e.delay ?? 0}" /></div>
-                </div>
-              </div>
-            </details>
-
-            <!-- Recursion & Metadata Accordion -->
-            <details class="lb-sec">
-              <summary><span>Recursion & Metadata</span><span class="lb-sec-hint">${e.preventRecursion ? 'Prevent' : ''}${e.excludeRecursion ? ' · Exclude' : ''}</span></summary>
-              <div class="lb-sec-body">
-                <div class="check-grid">
-                  <label><input type="checkbox" class="l-prec" ${e.preventRecursion ? 'checked' : ''} /> Prevent Recursion</label>
-                  <label><input type="checkbox" class="l-erec" ${e.excludeRecursion ? 'checked' : ''} /> Exclude Recursion</label>
-                  <label><input type="checkbox" class="l-drec" ${e.delayUntilRecursion ? 'checked' : ''} /> Delay Until Rec</label>
-                  <label><input type="checkbox" class="l-mscen" ${e.matchScenario ? 'checked' : ''} /> Match Scenario</label>
-                </div>
-                <div class="grid-2">
-                  <div><span class="sub-label">UID</span><input class="input mono" value="${escHtml(e.uid ?? e.id ?? idx)}" readonly /></div>
-                  <div><span class="sub-label">Automation ID</span><input class="input mono l-auto" value="${escHtml(e.automationId || '')}" placeholder="Optional" /></div>
-                </div>
-              </div>
-            </details>
-          </div>
-        `;
-
-        // Bindings
-        const refreshSum = () => {
-          det.querySelector('.lb-sum-title').textContent = e.comment || e.name || 'Entry ' + (idx + 1);
-          det.querySelector('.lb-sum-sub').textContent = `${e.constant ? 'Constant' : (e.keys || []).length + ' keys'} · Order ${e.insertion_order ?? 100} · ${estTok(e.content)} tok${e.enabled === false ? ' · Disabled' : ''}`;
-          det.querySelector('.l-inj-sum').textContent = `${POS_LABELS[e.position] || 'Before Main'}, ${ROLE_LABELS[e.role] || 'System'}, Order: ${e.insertion_order ?? 100}`;
-        };
-
-        det.querySelector('.rm-l').addEventListener('click', ev => { ev.preventDefault(); ev.stopPropagation(); entries.splice(idx, 1); renderLorebook(); updateTotals(); });
-        det.querySelector('.l-name').addEventListener('input', ev => { e.comment = ev.target.value; e.name = ev.target.value; refreshSum(); });
-        det.querySelector('.l-outlet').addEventListener('input', ev => { e.outletName = ev.target.value; });
-        det.querySelector('.l-keys').addEventListener('input', ev => { e.keys = ev.target.value.split(',').map(s => s.trim()).filter(Boolean); refreshSum(); });
-        det.querySelector('.l-sec').addEventListener('input', ev => { e.secondary_keys = ev.target.value.split(',').map(s => s.trim()).filter(Boolean); });
-
-        const lBody = det.querySelector('.l-body');
-        lBody.addEventListener('input', () => {
-          e.content = lBody.value;
-          det.querySelector('.l-tok').textContent = `# ${estTok(lBody.value)} tokens`;
-          refreshSum(); updateTotals();
-        });
-        det.querySelector('.l-exp').addEventListener('click', () => openFocusModal(e.comment || 'Lore Entry', lBody.value, v => { lBody.value = v; lBody.dispatchEvent(new Event('input')); }));
-
-        det.querySelector('.l-pos').addEventListener('change', ev => { e.position = Number(ev.target.value); refreshSum(); });
-        det.querySelector('.l-role').addEventListener('change', ev => { e.role = Number(ev.target.value); refreshSum(); });
-        det.querySelector('.l-ord').addEventListener('input', ev => { e.insertion_order = Number(ev.target.value) || 0; refreshSum(); });
-        det.querySelector('.l-depth').addEventListener('input', ev => { e.depth = Number(ev.target.value) || 4; });
-
-        det.querySelector('.l-act').addEventListener('change', ev => {
-          e.constant = ev.target.value === 'constant';
-          e.vectorized = ev.target.value === 'vectorized';
-          refreshSum();
-        });
-        det.querySelector('.l-status').addEventListener('change', ev => { e.enabled = ev.target.value === 'on'; refreshSum(); });
-        det.querySelector('.l-sellog').addEventListener('change', ev => { e.selectiveLogic = Number(ev.target.value); });
-        det.querySelector('.l-prob').addEventListener('input', ev => { e.probability = Number(ev.target.value); });
-        det.querySelector('.l-scan').addEventListener('input', ev => { e.scanDepth = ev.target.value === '' ? null : Number(ev.target.value); });
-        det.querySelector('.l-usep').addEventListener('change', ev => { e.useProbability = ev.target.checked; });
-        det.querySelector('.l-sel').addEventListener('change', ev => { e.selective = ev.target.checked; });
-        det.querySelector('.l-cs').addEventListener('change', ev => { e.case_sensitive = ev.target.checked; });
-        det.querySelector('.l-ww').addEventListener('change', ev => { e.matchWholeWords = ev.target.checked; });
-        det.querySelector('.l-rx').addEventListener('change', ev => { e.useRegex = ev.target.checked; });
-
-        det.querySelector('.l-grp').addEventListener('input', ev => { e.group = ev.target.value; });
-        det.querySelector('.l-grpw').addEventListener('input', ev => { e.groupWeight = Number(ev.target.value) || 100; });
-        det.querySelector('.l-grpo').addEventListener('change', ev => { e.groupOverride = ev.target.checked; });
-
-        det.querySelector('.l-pri').addEventListener('input', ev => { e.priority = Number(ev.target.value) || 0; });
-        det.querySelector('.l-stk').addEventListener('input', ev => { e.sticky = Number(ev.target.value) || 0; });
-        det.querySelector('.l-cd').addEventListener('input', ev => { e.cooldown = Number(ev.target.value) || 0; });
-        det.querySelector('.l-dly').addEventListener('input', ev => { e.delay = Number(ev.target.value) || 0; });
-
-        det.querySelector('.l-prec').addEventListener('change', ev => { e.preventRecursion = ev.target.checked; });
-        det.querySelector('.l-erec').addEventListener('change', ev => { e.excludeRecursion = ev.target.checked; });
-        det.querySelector('.l-drec').addEventListener('change', ev => { e.delayUntilRecursion = ev.target.checked; });
-        det.querySelector('.l-mscen').addEventListener('change', ev => { e.matchScenario = ev.target.checked; });
-        det.querySelector('.l-auto').addEventListener('input', ev => { e.automationId = ev.target.value; });
-
-        host.appendChild(det);
-      });
-    }
-
     function normalizeLoreEntry(x, i) {
       const base = defaultLoreEntry(i);
       const ext = x.extensions || {};
@@ -1382,33 +1109,390 @@
       };
     }
 
+    let dragSrcIdx = null;
+
+    function renderLorebooksUI() {
+      const tabsEl = $('bookTabs');
+      const barEl = $('activeBookBar');
+      const listEl = $('loreList');
+      tabsEl.innerHTML = '';
+      listEl.innerHTML = '';
+
+      if (!lorebooks.length) {
+        activeBookIdx = -1;
+        barEl.classList.add('hidden');
+        listEl.innerHTML = `<div style="text-align:center;padding:24px 12px;color:var(--ink-3);font-size:12.5px;">No lorebooks attached yet. Tap <strong>+ Attach .json</strong> or <strong>+ New Book</strong> above.</div>`;
+        updateTotals();
+        return;
+      }
+
+      if (activeBookIdx < 0 || activeBookIdx >= lorebooks.length) activeBookIdx = 0;
+      barEl.classList.remove('hidden');
+
+      lorebooks.forEach((bk, i) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'var-tab' + (i === activeBookIdx ? ' active' : '');
+        b.textContent = `${bk.name || 'Book ' + (i + 1)} (${bk.entries.length})`;
+        b.addEventListener('click', () => { activeBookIdx = i; renderLorebooksUI(); });
+        tabsEl.appendChild(b);
+      });
+
+      const curBook = lorebooks[activeBookIdx];
+      $('fBookName').value = curBook.name || '';
+      const entries = curBook.entries;
+
+      if (!entries.length) {
+        listEl.innerHTML = `<div style="text-align:center;padding:20px;color:var(--ink-3);font-size:12.5px;">This lorebook has 0 entries. Tap <strong>+ Add Entry</strong> above.</div>`;
+        updateTotals();
+        return;
+      }
+
+      entries.forEach((e, idx) => {
+        const keys = Array.isArray(e.keys) ? e.keys : [];
+        const sec = Array.isArray(e.secondary_keys) ? e.secondary_keys : [];
+        const posNum = typeof e.position === 'number' ? e.position : (e.position === 'after_char' ? 1 : 0);
+        const roleNum = Number(e.role ?? 0);
+        const actMethod = e.constant ? 'constant' : (e.vectorized ? 'vectorized' : 'key');
+
+        const det = document.createElement('details');
+        det.className = 'lb-entry';
+        det.draggable = true;
+        det.dataset.idx = idx;
+
+        det.innerHTML = `
+          <summary>
+            <div class="lb-sum-left">
+              <span class="drag-handle" title="Drag to reorder">⋮⋮</span>
+              <div style="min-width:0;flex:1;">
+                <div class="lb-sum-title">${escHtml(e.comment || e.name || 'Entry ' + (idx + 1))}</div>
+                <div class="lb-sum-sub">${e.constant ? 'Constant' : keys.length + ' keys'} · Order ${e.insertion_order ?? 100} · ${estTok(e.content)} tok${e.enabled === false ? ' · Off' : ''}</div>
+              </div>
+            </div>
+            <div class="lb-sum-actions">
+              <button type="button" class="btn xs mv-up" title="Move up" ${idx === 0 ? 'disabled style="opacity:0.35"' : ''}>↑</button>
+              <button type="button" class="btn xs mv-dn" title="Move down" ${idx === entries.length - 1 ? 'disabled style="opacity:0.35"' : ''}>↓</button>
+              <button type="button" class="btn xs danger rm-l" title="Delete">✕</button>
+            </div>
+          </summary>
+
+          <div class="lb-body">
+            <div style="margin-bottom:9px;">
+              <span class="sub-label">Comment / Label</span>
+              <input class="input l-name" value="${escHtml(e.comment || e.name || '')}" placeholder="Entry label" />
+            </div>
+            <div style="margin-bottom:9px;">
+              <span class="sub-label">Outlet Name (optional)</span>
+              <input class="input mono l-outlet" value="${escHtml(e.outletName || '')}" placeholder="Use with {{outlet::name}}" />
+            </div>
+            <div style="margin-bottom:9px;">
+              <span class="sub-label">Primary Keys (comma-separated)</span>
+              <input class="input mono l-keys" value="${escHtml(keys.join(', '))}" placeholder="keyword1, keyword2..." />
+            </div>
+            <div style="margin-bottom:9px;">
+              <span class="sub-label">Secondary Keys (comma-separated)</span>
+              <input class="input mono l-sec" value="${escHtml(sec.join(', '))}" placeholder="Optional secondary gate keys..." />
+            </div>
+            <div style="margin-bottom:6px;">
+              <div class="field-top" style="margin-bottom:4px;">
+                <span class="sub-label" style="margin:0;">Content</span>
+                <span class="tool-link mono l-tok"># ${estTok(e.content)} tokens</span>
+              </div>
+              <div class="editor-box">
+                <textarea class="textarea l-body" style="min-height:96px;" placeholder="Entry lore content...">${escHtml(e.content || '')}</textarea>
+                <button type="button" class="expand-btn l-exp" title="Fullscreen">⤢</button>
+              </div>
+            </div>
+
+            <details class="lb-sec">
+              <summary><span>Injection</span><span class="lb-sec-hint l-inj-sum">${POS_LABELS[posNum] || 'Before Main'}, ${ROLE_LABELS[roleNum] || 'System'}, Order: ${e.insertion_order ?? 100}</span></summary>
+              <div class="lb-sec-body">
+                <div class="grid-3">
+                  <div>
+                    <span class="sub-label">Position</span>
+                    <select class="select l-pos">
+                      ${Object.entries(POS_LABELS).map(([k, v]) => `<option value="${k}" ${Number(k) === posNum ? 'selected' : ''}>${v}</option>`).join('')}
+                    </select>
+                  </div>
+                  <div>
+                    <span class="sub-label">Role</span>
+                    <select class="select l-role">
+                      <option value="0" ${roleNum === 0 ? 'selected' : ''}>System</option>
+                      <option value="1" ${roleNum === 1 ? 'selected' : ''}>User</option>
+                      <option value="2" ${roleNum === 2 ? 'selected' : ''}>Assistant</option>
+                    </select>
+                  </div>
+                  <div>
+                    <span class="sub-label">Order</span>
+                    <input type="number" class="input l-ord" value="${e.insertion_order ?? 100}" />
+                  </div>
+                </div>
+                <div>
+                  <span class="sub-label">Injection Depth (At Depth position)</span>
+                  <input type="number" class="input l-depth" value="${e.depth ?? 4}" />
+                </div>
+              </div>
+            </details>
+
+            <details class="lb-sec">
+              <summary><span>Activation</span><span class="lb-sec-hint">${e.matchWholeWords ? 'Whole Words' : ''}${e.useProbability ? ', Probability' : ''}</span></summary>
+              <div class="lb-sec-body">
+                <div class="grid-2">
+                  <div>
+                    <span class="sub-label">Activation Method</span>
+                    <select class="select l-act">
+                      <option value="key" ${actMethod === 'key' ? 'selected' : ''}>Key match</option>
+                      <option value="constant" ${actMethod === 'constant' ? 'selected' : ''}>Constant (Always On)</option>
+                      <option value="vectorized" ${actMethod === 'vectorized' ? 'selected' : ''}>Vectorized</option>
+                    </select>
+                  </div>
+                  <div>
+                    <span class="sub-label">Status</span>
+                    <select class="select l-status">
+                      <option value="on" ${e.enabled !== false ? 'selected' : ''}>Enabled</option>
+                      <option value="off" ${e.enabled === false ? 'selected' : ''}>Disabled</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="grid-2">
+                  <div>
+                    <span class="sub-label">Selective Logic</span>
+                    <select class="select l-sellog">
+                      <option value="0" ${(e.selectiveLogic ?? 0) === 0 ? 'selected' : ''}>AND ANY</option>
+                      <option value="1" ${e.selectiveLogic === 1 ? 'selected' : ''}>AND ALL</option>
+                      <option value="2" ${e.selectiveLogic === 2 ? 'selected' : ''}>NOT ANY</option>
+                      <option value="3" ${e.selectiveLogic === 3 ? 'selected' : ''}>NOT ALL</option>
+                    </select>
+                  </div>
+                  <div>
+                    <span class="sub-label">Probability %</span>
+                    <input type="number" class="input l-prob" min="0" max="100" value="${e.probability ?? 100}" />
+                  </div>
+                </div>
+                <div class="grid-2">
+                  <div>
+                    <span class="sub-label">Scan Depth</span>
+                    <input type="number" class="input l-scan" value="${e.scanDepth ?? ''}" placeholder="Global default" />
+                  </div>
+                  <div style="display:flex;align-items:flex-end;padding-bottom:6px;">
+                    <label style="font-size:12px;color:var(--ink-2);display:inline-flex;gap:6px;"><input type="checkbox" class="l-usep" ${e.useProbability !== false ? 'checked' : ''} /> Use Probability</label>
+                  </div>
+                </div>
+                <div class="check-grid">
+                  <label><input type="checkbox" class="l-sel" ${e.selective ? 'checked' : ''} /> Selective</label>
+                  <label><input type="checkbox" class="l-cs" ${e.case_sensitive ? 'checked' : ''} /> Case Sensitive</label>
+                  <label><input type="checkbox" class="l-ww" ${e.matchWholeWords ? 'checked' : ''} /> Match Whole Words</label>
+                  <label><input type="checkbox" class="l-rx" ${e.useRegex ? 'checked' : ''} /> Use Regex</label>
+                </div>
+              </div>
+            </details>
+
+            <details class="lb-sec">
+              <summary><span>Group</span><span class="lb-sec-hint">${e.group ? e.group + ' (' + (e.groupWeight ?? 100) + ')' : 'None'}</span></summary>
+              <div class="lb-sec-body">
+                <div class="grid-2">
+                  <div><span class="sub-label">Group Name</span><input class="input l-grp" value="${escHtml(e.group || '')}" placeholder="Optional group" /></div>
+                  <div><span class="sub-label">Weight</span><input type="number" class="input l-grpw" value="${e.groupWeight ?? 100}" /></div>
+                </div>
+                <label style="font-size:12px;color:var(--ink-2);display:inline-flex;gap:6px;"><input type="checkbox" class="l-grpo" ${e.groupOverride ? 'checked' : ''} /> Group Override (highest order wins)</label>
+              </div>
+            </details>
+
+            <details class="lb-sec">
+              <summary><span>Timing</span><span class="lb-sec-hint">Sticky ${e.sticky ?? 0} · CD ${e.cooldown ?? 0} · Delay ${e.delay ?? 0}</span></summary>
+              <div class="lb-sec-body">
+                <div class="grid-2">
+                  <div><span class="sub-label">Priority</span><input type="number" class="input l-pri" value="${e.priority ?? 10}" /></div>
+                  <div><span class="sub-label">Sticky</span><input type="number" class="input l-stk" value="${e.sticky ?? 0}" /></div>
+                </div>
+                <div class="grid-2">
+                  <div><span class="sub-label">Cooldown</span><input type="number" class="input l-cd" value="${e.cooldown ?? 0}" /></div>
+                  <div><span class="sub-label">Delay</span><input type="number" class="input l-dly" value="${e.delay ?? 0}" /></div>
+                </div>
+              </div>
+            </details>
+
+            <details class="lb-sec">
+              <summary><span>Recursion & Metadata</span><span class="lb-sec-hint">${e.preventRecursion ? 'Prevent' : ''}${e.excludeRecursion ? ' · Exclude' : ''}</span></summary>
+              <div class="lb-sec-body">
+                <div class="check-grid">
+                  <label><input type="checkbox" class="l-prec" ${e.preventRecursion ? 'checked' : ''} /> Prevent Recursion</label>
+                  <label><input type="checkbox" class="l-erec" ${e.excludeRecursion ? 'checked' : ''} /> Exclude Recursion</label>
+                  <label><input type="checkbox" class="l-drec" ${e.delayUntilRecursion ? 'checked' : ''} /> Delay Until Rec</label>
+                  <label><input type="checkbox" class="l-mscen" ${e.matchScenario ? 'checked' : ''} /> Match Scenario</label>
+                </div>
+                <div class="grid-2">
+                  <div><span class="sub-label">UID</span><input class="input mono" value="${escHtml(e.uid ?? e.id ?? idx)}" readonly /></div>
+                  <div><span class="sub-label">Automation ID</span><input class="input mono l-auto" value="${escHtml(e.automationId || '')}" placeholder="Optional" /></div>
+                </div>
+              </div>
+            </details>
+          </div>
+        `;
+
+        // Drag-and-drop reorder
+        det.addEventListener('dragstart', ev => {
+          dragSrcIdx = idx;
+          det.classList.add('dragging');
+          ev.dataTransfer.effectAllowed = 'move';
+        });
+        det.addEventListener('dragend', () => {
+          det.classList.remove('dragging');
+          document.querySelectorAll('details.lb-entry.drag-over').forEach(el => el.classList.remove('drag-over'));
+        });
+        det.addEventListener('dragover', ev => {
+          ev.preventDefault();
+          if (dragSrcIdx !== null && dragSrcIdx !== idx) det.classList.add('drag-over');
+        });
+        det.addEventListener('dragleave', () => det.classList.remove('drag-over'));
+        det.addEventListener('drop', ev => {
+          ev.preventDefault();
+          det.classList.remove('drag-over');
+          if (dragSrcIdx === null || dragSrcIdx === idx) return;
+          const [moved] = entries.splice(dragSrcIdx, 1);
+          entries.splice(idx, 0, moved);
+          dragSrcIdx = null;
+          renderLorebooksUI();
+        });
+
+        // Arrow Up / Down & Delete
+        det.querySelector('.mv-up').addEventListener('click', ev => {
+          ev.preventDefault(); ev.stopPropagation();
+          if (idx === 0) return;
+          [entries[idx - 1], entries[idx]] = [entries[idx], entries[idx - 1]];
+          renderLorebooksUI();
+        });
+        det.querySelector('.mv-dn').addEventListener('click', ev => {
+          ev.preventDefault(); ev.stopPropagation();
+          if (idx >= entries.length - 1) return;
+          [entries[idx + 1], entries[idx]] = [entries[idx], entries[idx + 1]];
+          renderLorebooksUI();
+        });
+        det.querySelector('.rm-l').addEventListener('click', ev => {
+          ev.preventDefault(); ev.stopPropagation();
+          entries.splice(idx, 1); renderLorebooksUI(); updateTotals();
+        });
+
+        const refreshSum = () => {
+          det.querySelector('.lb-sum-title').textContent = e.comment || e.name || 'Entry ' + (idx + 1);
+          det.querySelector('.lb-sum-sub').textContent = `${e.constant ? 'Constant' : (e.keys || []).length + ' keys'} · Order ${e.insertion_order ?? 100} · ${estTok(e.content)} tok${e.enabled === false ? ' · Off' : ''}`;
+          det.querySelector('.l-inj-sum').textContent = `${POS_LABELS[e.position] || 'Before Main'}, ${ROLE_LABELS[e.role] || 'System'}, Order: ${e.insertion_order ?? 100}`;
+        };
+
+        det.querySelector('.l-name').addEventListener('input', ev => { e.comment = ev.target.value; e.name = ev.target.value; refreshSum(); });
+        det.querySelector('.l-outlet').addEventListener('input', ev => { e.outletName = ev.target.value; });
+        det.querySelector('.l-keys').addEventListener('input', ev => { e.keys = ev.target.value.split(',').map(s => s.trim()).filter(Boolean); refreshSum(); });
+        det.querySelector('.l-sec').addEventListener('input', ev => { e.secondary_keys = ev.target.value.split(',').map(s => s.trim()).filter(Boolean); });
+
+        const lBody = det.querySelector('.l-body');
+        lBody.addEventListener('input', () => {
+          e.content = lBody.value;
+          det.querySelector('.l-tok').textContent = `# ${estTok(lBody.value)} tokens`;
+          refreshSum(); updateTotals();
+        });
+        det.querySelector('.l-exp').addEventListener('click', () => openFocusModal(e.comment || 'Lore Entry', lBody.value, v => { lBody.value = v; lBody.dispatchEvent(new Event('input')); }));
+
+        det.querySelector('.l-pos').addEventListener('change', ev => { e.position = Number(ev.target.value); refreshSum(); });
+        det.querySelector('.l-role').addEventListener('change', ev => { e.role = Number(ev.target.value); refreshSum(); });
+        det.querySelector('.l-ord').addEventListener('input', ev => { e.insertion_order = Number(ev.target.value) || 0; refreshSum(); });
+        det.querySelector('.l-depth').addEventListener('input', ev => { e.depth = Number(ev.target.value) || 4; });
+
+        det.querySelector('.l-act').addEventListener('change', ev => { e.constant = ev.target.value === 'constant'; e.vectorized = ev.target.value === 'vectorized'; refreshSum(); });
+        det.querySelector('.l-status').addEventListener('change', ev => { e.enabled = ev.target.value === 'on'; refreshSum(); });
+        det.querySelector('.l-sellog').addEventListener('change', ev => { e.selectiveLogic = Number(ev.target.value); });
+        det.querySelector('.l-prob').addEventListener('input', ev => { e.probability = Number(ev.target.value); });
+        det.querySelector('.l-scan').addEventListener('input', ev => { e.scanDepth = ev.target.value === '' ? null : Number(ev.target.value); });
+        det.querySelector('.l-usep').addEventListener('change', ev => { e.useProbability = ev.target.checked; });
+        det.querySelector('.l-sel').addEventListener('change', ev => { e.selective = ev.target.checked; });
+        det.querySelector('.l-cs').addEventListener('change', ev => { e.case_sensitive = ev.target.checked; });
+        det.querySelector('.l-ww').addEventListener('change', ev => { e.matchWholeWords = ev.target.checked; });
+        det.querySelector('.l-rx').addEventListener('change', ev => { e.useRegex = ev.target.checked; });
+
+        det.querySelector('.l-grp').addEventListener('input', ev => { e.group = ev.target.value; });
+        det.querySelector('.l-grpw').addEventListener('input', ev => { e.groupWeight = Number(ev.target.value) || 100; });
+        det.querySelector('.l-grpo').addEventListener('change', ev => { e.groupOverride = ev.target.checked; });
+
+        det.querySelector('.l-pri').addEventListener('input', ev => { e.priority = Number(ev.target.value) || 0; });
+        det.querySelector('.l-stk').addEventListener('input', ev => { e.sticky = Number(ev.target.value) || 0; });
+        det.querySelector('.l-cd').addEventListener('input', ev => { e.cooldown = Number(ev.target.value) || 0; });
+        det.querySelector('.l-dly').addEventListener('input', ev => { e.delay = Number(ev.target.value) || 0; });
+
+        det.querySelector('.l-prec').addEventListener('change', ev => { e.preventRecursion = ev.target.checked; });
+        det.querySelector('.l-erec').addEventListener('change', ev => { e.excludeRecursion = ev.target.checked; });
+        det.querySelector('.l-drec').addEventListener('change', ev => { e.delayUntilRecursion = ev.target.checked; });
+        det.querySelector('.l-mscen').addEventListener('change', ev => { e.matchScenario = ev.target.checked; });
+        det.querySelector('.l-auto').addEventListener('input', ev => { e.automationId = ev.target.value; });
+
+        listEl.appendChild(det);
+      });
+
+      updateTotals();
+    }
+
+    // Book-level buttons
+    $('fBookName').addEventListener('input', () => {
+      if (activeBookIdx < 0 || !lorebooks[activeBookIdx]) return;
+      lorebooks[activeBookIdx].name = $('fBookName').value;
+      const tab = $('bookTabs').children[activeBookIdx];
+      if (tab) tab.textContent = `${lorebooks[activeBookIdx].name || 'Book ' + (activeBookIdx + 1)} (${lorebooks[activeBookIdx].entries.length})`;
+    });
+    $('btnBookLeft').addEventListener('click', () => {
+      if (activeBookIdx <= 0) return;
+      [lorebooks[activeBookIdx - 1], lorebooks[activeBookIdx]] = [lorebooks[activeBookIdx], lorebooks[activeBookIdx - 1]];
+      activeBookIdx--; renderLorebooksUI();
+    });
+    $('btnBookRight').addEventListener('click', () => {
+      if (activeBookIdx < 0 || activeBookIdx >= lorebooks.length - 1) return;
+      [lorebooks[activeBookIdx + 1], lorebooks[activeBookIdx]] = [lorebooks[activeBookIdx], lorebooks[activeBookIdx + 1]];
+      activeBookIdx++; renderLorebooksUI();
+    });
+    $('btnDelBook').addEventListener('click', () => {
+      if (activeBookIdx < 0) return;
+      if (!confirm(`Remove lorebook "${lorebooks[activeBookIdx].name || 'Book'}"?`)) return;
+      lorebooks.splice(activeBookIdx, 1);
+      activeBookIdx = Math.min(activeBookIdx, lorebooks.length - 1);
+      renderLorebooksUI(); toast('Lorebook removed');
+    });
+    $('btnNewBook').addEventListener('click', () => {
+      lorebooks.push({ name: `Lorebook ${lorebooks.length + 1}`, entries: [] });
+      activeBookIdx = lorebooks.length - 1;
+      renderLorebooksUI(); toast('Created new lorebook');
+    });
     $('btnAddLore').addEventListener('click', () => {
-      if (!card.data.character_book) card.data.character_book = { name: '', entries: [] };
-      card.data.character_book.entries.push(defaultLoreEntry(card.data.character_book.entries.length));
-      renderLorebook(); updateTotals();
+      if (activeBookIdx < 0) { lorebooks.push({ name: 'World Book', entries: [] }); activeBookIdx = 0; }
+      lorebooks[activeBookIdx].entries.push(defaultLoreEntry(lorebooks[activeBookIdx].entries.length));
+      renderLorebooksUI();
     });
 
+    // Attach 1 or multiple .json lorebooks!
     $('btnAttachLore').addEventListener('click', () => $('importLoreFile').click());
     $('importLoreFile').addEventListener('change', e => {
-      const f = e.target.files[0]; if (!f) return;
-      const r = new FileReader();
-      r.onload = ev => {
-        try {
-          const data = JSON.parse(ev.target.result);
-          const raw = Array.isArray(data?.entries) ? data.entries : (data?.entries ? Object.values(data.entries) : (Array.isArray(data) ? data : []));
-          card.data.character_book = { name: data.name || f.name.replace(/\.json$/i, ''), entries: raw.map(normalizeLoreEntry) };
-          $('fBookName').value = card.data.character_book.name;
-          renderLorebook(); updateTotals();
-          toast(`Attached ${raw.length} lorebook entries`);
-        } catch (err) { alert('Invalid Lorebook JSON: ' + err.message); }
-      };
-      r.readAsText(f);
+      const files = [...e.target.files];
+      if (!files.length) return;
+      let loadedCount = 0;
+      files.forEach(f => {
+        const r = new FileReader();
+        r.onload = ev => {
+          try {
+            const data = JSON.parse(ev.target.result);
+            const raw = Array.isArray(data?.entries) ? data.entries : (data?.entries ? Object.values(data.entries) : (Array.isArray(data) ? data : []));
+            lorebooks.push({ name: data.name || f.name.replace(/\.json$/i, ''), entries: raw.map(normalizeLoreEntry) });
+            activeBookIdx = lorebooks.length - 1;
+            loadedCount++;
+            if (loadedCount === files.length) {
+              renderLorebooksUI();
+              toast(`Attached ${loadedCount} lorebook${loadedCount > 1 ? 's' : ''}!`);
+            }
+          } catch (err) { alert(`Invalid JSON in ${f.name}: ` + err.message); }
+        };
+        r.readAsText(f);
+      });
+      e.target.value = '';
     });
 
-    $('btnExportLore').addEventListener('click', () => {
-      const book = card.data.character_book || { name: 'lorebook', entries: [] };
+    function toStandaloneSTBook(entriesList) {
       const st = { entries: {} };
-      book.entries.forEach((e, i) => {
+      entriesList.forEach((e, i) => {
         st.entries[String(i)] = {
           uid: i, key: e.keys || [], keysecondary: e.secondary_keys || [],
           comment: e.comment || '', content: e.content || '', outletName: e.outletName || '',
@@ -1427,17 +1511,24 @@
           matchScenario: Boolean(e.matchScenario)
         };
       });
-      downloadBlob(JSON.stringify(st, null, 2), (book.name || 'lorebook') + '.json', 'application/json');
-      toast('Exported standalone Lorebook JSON');
+      return st;
+    }
+
+    $('btnExportOneBook').addEventListener('click', () => {
+      if (activeBookIdx < 0) return;
+      const bk = lorebooks[activeBookIdx];
+      downloadBlob(JSON.stringify(toStandaloneSTBook(bk.entries), null, 2), (bk.name || 'lorebook').replace(/[^a-z0-9_-]/gi, '_') + '.json', 'application/json');
+      toast(`Exported "${bk.name}"`);
     });
 
-    $('btnClearLore').addEventListener('click', () => {
-      card.data.character_book = { name: '', entries: [] };
-      $('fBookName').value = ''; renderLorebook(); updateTotals(); toast('Cleared lorebook');
+    $('btnExportMergedBook').addEventListener('click', () => {
+      const merged = lorebooks.flatMap(b => b.entries);
+      downloadBlob(JSON.stringify(toStandaloneSTBook(merged), null, 2), (card.data.name || 'merged') + '_lorebook.json', 'application/json');
+      toast(`Exported ${merged.length} merged entries`);
     });
 
     // =========================================================================
-    // PNG CHUNK READER / WRITER & V2 CARD EXPORT (ST + LUMIVERSE COMPATIBLE)
+    // PNG CHUNK READER / WRITER & MULTI-BOOK V2 EXPORT
     // =========================================================================
     const CRC_TABLE = (() => {
       const t = new Uint32Array(256);
@@ -1500,54 +1591,75 @@
       return merged;
     }
 
+    function formatEntryForV2(e, i, bookSourceName) {
+      return {
+        id: i,
+        keys: e.keys || [],
+        secondary_keys: e.secondary_keys || [],
+        comment: e.comment || '',
+        content: e.content || '',
+        constant: Boolean(e.constant),
+        selective: Boolean(e.selective),
+        insertion_order: Number(e.insertion_order ?? 100),
+        enabled: e.enabled !== false,
+        position: Number(e.position) === 1 ? 'after_char' : 'before_char',
+        case_sensitive: Boolean(e.case_sensitive),
+        priority: Number(e.priority ?? 10),
+        extensions: {
+          position: Number(e.position ?? 0),
+          role: Number(e.role ?? 0),
+          depth: Number(e.depth ?? 4),
+          probability: Number(e.probability ?? 100),
+          useProbability: e.useProbability !== false,
+          selectiveLogic: Number(e.selectiveLogic ?? 0),
+          match_whole_words: Boolean(e.matchWholeWords),
+          use_regex: Boolean(e.useRegex),
+          vectorized: Boolean(e.vectorized),
+          scan_depth: e.scanDepth ?? null,
+          group: e.group || '',
+          group_weight: Number(e.groupWeight ?? 100),
+          group_override: Boolean(e.groupOverride),
+          sticky: Number(e.sticky ?? 0),
+          cooldown: Number(e.cooldown ?? 0),
+          delay: Number(e.delay ?? 0),
+          prevent_recursion: Boolean(e.preventRecursion),
+          exclude_recursion: Boolean(e.excludeRecursion),
+          delay_until_recursion: Boolean(e.delayUntilRecursion),
+          automation_id: e.automationId || '',
+          match_scenario: Boolean(e.matchScenario),
+          outletName: e.outletName || '',
+          source_book: bookSourceName || ''
+        }
+      };
+    }
+
     function buildExportPayload() {
       const clone = JSON.parse(JSON.stringify(card));
-      // Mirror description variants for legacy ST AlternateDescriptions compatibility
       const descVars = clone.data.extensions?.alternate_fields?.description || [];
       if (descVars.length) clone.data.extensions.alternate_descriptions = descVars.map(v => v.content || '');
       else if (clone.data.extensions?.alternate_descriptions) delete clone.data.extensions.alternate_descriptions;
 
-      // Mirror lorebook fields into V2 extensions so both ST and Lumiverse preserve every toggle
-      if (clone.data.character_book?.entries) {
-        clone.data.character_book.entries = clone.data.character_book.entries.map((e, i) => ({
-          id: i,
-          keys: e.keys || [],
-          secondary_keys: e.secondary_keys || [],
-          comment: e.comment || '',
-          content: e.content || '',
-          constant: Boolean(e.constant),
-          selective: Boolean(e.selective),
-          insertion_order: Number(e.insertion_order ?? 100),
-          enabled: e.enabled !== false,
-          position: Number(e.position) === 1 ? 'after_char' : 'before_char',
-          case_sensitive: Boolean(e.case_sensitive),
-          priority: Number(e.priority ?? 10),
-          extensions: {
-            position: Number(e.position ?? 0),
-            role: Number(e.role ?? 0),
-            depth: Number(e.depth ?? 4),
-            probability: Number(e.probability ?? 100),
-            useProbability: e.useProbability !== false,
-            selectiveLogic: Number(e.selectiveLogic ?? 0),
-            match_whole_words: Boolean(e.matchWholeWords),
-            use_regex: Boolean(e.useRegex),
-            vectorized: Boolean(e.vectorized),
-            scan_depth: e.scanDepth ?? null,
-            group: e.group || '',
-            group_weight: Number(e.groupWeight ?? 100),
-            group_override: Boolean(e.groupOverride),
-            sticky: Number(e.sticky ?? 0),
-            cooldown: Number(e.cooldown ?? 0),
-            delay: Number(e.delay ?? 0),
-            prevent_recursion: Boolean(e.preventRecursion),
-            exclude_recursion: Boolean(e.excludeRecursion),
-            delay_until_recursion: Boolean(e.delayUntilRecursion),
-            automation_id: e.automationId || '',
-            match_scenario: Boolean(e.matchScenario),
-            outletName: e.outletName || ''
-          }
-        }));
+      // Merge all attached lorebooks in exact order into character_book (ST & Lumiverse compatible)
+      let globalIdx = 0;
+      const mergedEntries = [];
+      lorebooks.forEach(bk => {
+        bk.entries.forEach(e => {
+          mergedEntries.push(formatEntryForV2(e, globalIdx++, bk.name));
+        });
+      });
+
+      clone.data.character_book = {
+        name: lorebooks.length === 1 ? (lorebooks[0].name || '') : lorebooks.map(b => b.name).filter(Boolean).join(' + '),
+        entries: mergedEntries
+      };
+
+      // Preserve separate book grouping metadata for clean re-import
+      if (lorebooks.length > 1) {
+        clone.data.extensions.multi_lorebook_names = lorebooks.map(b => b.name);
+      } else if (clone.data.extensions?.multi_lorebook_names) {
+        delete clone.data.extensions.multi_lorebook_names;
       }
+
       return clone;
     }
 
@@ -1565,10 +1677,26 @@
           typeof item === 'string' ? { title: `Description #${i + 1}`, content: item } : { title: item.title || item.name || `Description #${i + 1}`, content: item.content || '' }
         );
       }
+
+      // Restore single or multiple lorebooks cleanly
+      lorebooks = [];
       if (src.character_book) {
         const rawEntries = Array.isArray(src.character_book.entries) ? src.character_book.entries : Object.values(src.character_book.entries || {});
-        c.data.character_book = { name: src.character_book.name || '', entries: rawEntries.map(normalizeLoreEntry) };
+        const normalized = rawEntries.map(normalizeLoreEntry);
+        const hasSourceBooks = normalized.some(e => e.extensions?.source_book);
+        if (hasSourceBooks) {
+          const map = new Map();
+          normalized.forEach(e => {
+            const bname = e.extensions?.source_book || src.character_book.name || 'World Book';
+            if (!map.has(bname)) map.set(bname, []);
+            map.get(bname).push(e);
+          });
+          map.forEach((ents, bname) => lorebooks.push({ name: bname, entries: ents }));
+        } else if (normalized.length || src.character_book.name) {
+          lorebooks.push({ name: src.character_book.name || 'World Book', entries: normalized });
+        }
       }
+      activeBookIdx = lorebooks.length ? 0 : -1;
       return c;
     }
 
@@ -1634,7 +1762,7 @@
     $('doCopyJson').addEventListener('click', () => navigator.clipboard.writeText(JSON.stringify(buildExportPayload(), null, 2)).then(() => toast('Copied Card JSON')));
     $('doReset').addEventListener('click', () => {
       if (!confirm('Reset all fields?')) return;
-      card = defaultCard(); avatarDataUrl = null;
+      card = defaultCard(); lorebooks = []; activeBookIdx = -1; avatarDataUrl = null;
       Object.keys(activeTab).forEach(k => activeTab[k] = -1);
       $('avatarBtn').classList.remove('has-img'); $('avatarImg').src = '';
       syncAll(); toast('Card reset');
@@ -1643,4 +1771,4 @@
     syncAll();
   </script>
 </body>
-</html>
+  </html>
